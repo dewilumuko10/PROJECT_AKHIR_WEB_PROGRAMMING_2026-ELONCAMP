@@ -25,10 +25,10 @@ Nama **ElonCamp** diambil dari nama salah satu anggota tim kami, **Elon**, yang 
 - `README.md` : Dokumentasi project.
 
 ## 👥 Tim Pengembang (Kelompok 4)
-- **Anggota 1:** [Nama Kamu] - Project Manager & Backend
-- **Anggota 2:** [Nama Teman] - Frontend Developer
-- **Anggota 3:** [Elon] - System Analyst & User System
-- **Anggota 4:** [Nama Teman] - Admin & Tester
+- **Anggota 1:** MARTIN DELON LOASARI	240211060061
+- **Anggota 2:** BRITANIA HILLARY WENAS	240211060062
+- **Anggota 3:** CHRISTIAN YOHANNES LOBO	240211060063
+- **Anggota 4:** DEWI CHRISTANIA LUMUKO	240211060066
 
 ---
 *Dibuat dengan ❤️ oleh Tim ElonCamp untuk petualangan yang lebih baik.*
