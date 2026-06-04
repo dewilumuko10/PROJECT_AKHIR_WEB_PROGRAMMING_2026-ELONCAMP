@@ -1,0 +1,557 @@
+/* =========================================================
+   STYLE.CSS - ELONCAMP OUTDOOR RENTAL
+   Theme: Modern, Minimalist, Clean, Adventure
+========================================================= */
+
+/* 1. GOOGLE FONTS IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@400;600;700;800&display=swap');
+
+/* 2. CSS VARIABLES (DESIGN TOKENS) */
+:root {
+    /* Color Palette */
+    --primary: #f97316;       /* Orange Adventure */
+    --primary-hover: #ea580c;
+    --secondary: #1e293b;     /* Slate 800 - Dark */
+    --bg-main: #f8fafc;       /* Slate 50 - Light BG */
+    --surface: #ffffff;       /* Card/Container BG */
+    --text-dark: #0f172a;     /* Headings */
+    --text-base: #334155;     /* Body Text */
+    --text-muted: #64748b;    /* Subtitles/Hints */
+    --border-color: #e2e8f0;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    
+    /* Radii */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    /* Transitions */
+    --trans-fast: all 0.2s ease-in-out;
+}
+
+/* 3. RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-base);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--trans-fast);
+}
+
+ul {
+    list-style: none;
+}
+
+/* 4. LAYOUT & CONTAINERS */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* 5. NAVIGATION BAR (GLASSMORPHISM) */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* 6. BUTTONS */
+.btn-action, .btn-auth {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--secondary);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--trans-fast);
+}
+
+.btn-action:hover, .btn-auth:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: #ffffff;
+}
+
+/* 7. HERO SECTION (BERANDA) */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Menggunakan gambar online langsung agar langsung muncul, dengan overlay sedikit lebih terang */
+    background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.8)), 
+                url('https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.hero-content p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #cbd5e1;
+    margin-bottom: 35px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 8. SECTION TITLES */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+/* 9. PRODUCT CARDS */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--trans-fast);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+.card-img {
+    height: 220px;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body .cat {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.card-body h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.price {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* 10. ADMIN LAYOUT & TABLES */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: var(--secondary);
+    color: #ffffff;
+    padding: 30px 20px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+    background: var(--bg-main);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    background: var(--surface);
+    border-collapse: collapse;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+/* 11. FOOTER */
+footer {
+    background: var(--secondary);
+    color: #ffffff;
+    padding: 60px 20px 30px;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* 12. RESPONSIVE QUERIES */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .admin-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+/* =========================================================
+   JS FEATURE STYLES (Animasi, Toast, Navbar)
+========================================================= */
+
+/* DYNAMIC NAVBAR */
+nav {
+    transition: padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+nav.nav-scrolled {
+    padding: 10px 5%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* SCROLL ANIMATION (Intersection Observer) */
+.hidden-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.show-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Staggering efek untuk kartu produk agar muncul berurutan */
+.grid .card:nth-child(1) { transition-delay: 100ms; }
+.grid .card:nth-child(2) { transition-delay: 200ms; }
+.grid .card:nth-child(3) { transition-delay: 300ms; }
+.grid .card:nth-child(4) { transition-delay: 400ms; }
+.grid .card:nth-child(5) { transition-delay: 500ms; }
+.grid .card:nth-child(6) { transition-delay: 600ms; }
+
+/* TOAST NOTIFICATIONS */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.custom-toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 250px;
+    padding: 14px 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.custom-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast-success { border-left: 4px solid #10b981; color: #064e3b; }
+.toast-error { border-left: 4px solid #ef4444; color: #7f1d1d; }
+
+/* Custom warna teks untuk judul di Footer */
+footer h3 {
+    color: var(--primary); /* Mengubah warna menjadi oranye petualangan */
+    font-size: 1.8rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+}
+
+/* Jika kamu lebih suka warna putih terang, gunakan kode di bawah ini sebagai gantinya:
+footer h3 {
+    color: #ffffff; 
+}
+*/
+
+/* =========================================================
+   TAMBAHAN INTERAKSI JS (Scroll Spy, Back to Top, Ripple)
+========================================================= */
+
+/* Menu Aktif di Navbar */
+nav ul li a {
+    position: relative;
+}
+nav ul li a.active {
+    color: var(--primary);
+}
+nav ul li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    animation: slideIn 0.3s ease forwards;
+}
+@keyframes slideIn {
+    from { width: 0; opacity: 0; }
+    to { width: 100%; opacity: 1; }
+}
+
+/* Tombol Back to Top */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    left: 30px; /* Sengaja ditaruh di kiri agar tidak menabrak Toast Notif di kanan */
+    width: 45px;
+    height: 45px;
+    background: var(--secondary);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+#back-to-top:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* Efek Ripple Tombol */
+.btn-action, .btn-auth, .btn-submit {
+    position: relative;
+    overflow: hidden; /* Memastikan efek ripple tidak keluar dari tombol */
+}
+.ripple-effect {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleAnim 0.6s linear;
+    pointer-events: none;
+    width: 100px;
+    height: 100px;
+    margin-top: -50px;
+    margin-left: -50px;
+}
+@keyframes rippleAnim {
+    to {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   SENTUHAN PREMIUM (Scrollbar & Page Transition)
+========================================================= */
+
+/* 1. Animasi Smooth Page Transition (Fade-in saat buka halaman) */
+body {
+    animation: fadeInPage 0.6s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Custom Scrollbar Estetik (Hanya bekerja di browser berbasis WebKit seperti Chrome/Edge/Safari) */
+::-webkit-scrollbar {
+    width: 8px; /* Lebar scrollbar yang lebih ramping */
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main); 
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* Warna abu-abu terang */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary); /* Berubah oranye saat di-hover/ditarik */
+}
